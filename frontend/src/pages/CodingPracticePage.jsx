@@ -1,3 +1,4 @@
+
 import { Editor } from '@monaco-editor/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Check, CircleAlert, Clock3, Play, RotateCcw, Send } from 'lucide-react'
@@ -12,6 +13,7 @@ import {
   fetchCodingQuestions,
   fetchCodingSubmission,
 } from '../lib/api'
+import { queueProgressSave } from '../lib/progressSync'
 import {
   readCodingProgress,
   recordCodingAttempt,
@@ -245,6 +247,7 @@ export default function CodingPracticePage() {
                 result,
               )
               writeCodingProgress(nextProgress)
+              queueProgressSave('coding', nextProgress)
               setProgress(nextProgress)
               setProgressError(false)
             } catch {
@@ -286,6 +289,7 @@ export default function CodingPracticePage() {
       const currentProgress = readCodingProgress()
       const nextProgress = updateProgress(currentProgress)
       writeCodingProgress(nextProgress)
+      queueProgressSave('coding', nextProgress)
       setProgress(nextProgress)
       setProgressError(false)
       return true

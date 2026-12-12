@@ -1,3 +1,5 @@
+
+import { queueProgressSave } from '../lib/progressSync'
 import { useMemo, useState } from 'react'
 import {
   ArrowLeft,
@@ -271,6 +273,7 @@ export default function InterviewShelfPage() {
   const updateQuestionStatus = (id, status) => {
     const nextProgress = setInterviewQuestionStatus(progress, id, status)
     writeInterviewProgress(nextProgress)
+    queueProgressSave('interviews', nextProgress)
     setProgress(nextProgress)
   }
 

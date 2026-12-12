@@ -1,3 +1,5 @@
+
+import { queueProgressSave } from '../lib/progressSync'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Clock3, Search } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
@@ -136,6 +138,7 @@ export default function DsaShelfPage() {
   const toggleUnit = (topic, section, unitId) => {
     const nextProgress = toggleDsaProgressUnit(savedProgress, topic, section, unitId)
     writeDsaProgress(nextProgress)
+    queueProgressSave('dsa', nextProgress)
     setSavedProgress(nextProgress)
   }
 
@@ -220,7 +223,7 @@ export default function DsaShelfPage() {
                 className={`rounded-2xl border p-4 text-left transition ${
                   categoryId === category.id
                     ? 'border-indigo-300 bg-indigo-50 dark:border-indigo-500/50 dark:bg-indigo-500/10'
-                    : 'border-slate-200 bg-white hover:border-indigo-200 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-indigo-500/40'
+                    : 'border-slate-200 bg-white hover:border-indigo-200 dark:border-slate-800 dark:bg-slate-900/70 dark:bg-slate-900/70 dark:hover:border-indigo-500/40'
                 }`}
               >
                 <p className="font-semibold text-slate-900 dark:text-white">{loc(category.name, language)}</p>

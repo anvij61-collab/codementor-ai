@@ -1,3 +1,5 @@
+
+import { queueProgressSave } from '../lib/progressSync'
 import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Clock3, ExternalLink, Search } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
@@ -319,6 +321,7 @@ export default function LearningDeskPage() {
     try {
       const nextProgress = setLearningStepCompleted(progress, stepId, completed)
       writeLearningProgress(nextProgress)
+      queueProgressSave('learning', nextProgress)
       setProgress(nextProgress)
       setStorageError(false)
     } catch (error) {
