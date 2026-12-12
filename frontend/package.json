@@ -1,0 +1,32 @@
+{
+  "name": "codementor-ai-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "test:interview": "node --test src/data/interviews/questions.test.js src/data/interviews/progress.test.js",
+    "test:learning": "node --test src/data/learning/paths.test.js src/data/learning/progress.test.js",
+    "test:coding": "node --test src/data/coding/progress.test.js src/lib/api.test.js",
+    "test:visualizer": "node --test src/data/visualizer/traceEngine.test.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.12.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.1.18",
+    "vite": "^8.4.0"
+  }
+}
